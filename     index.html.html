@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Amor Eli ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(255,255,255,0.25), transparent 30%),
+        linear-gradient(135deg, #23001e, #5c0038, #ff4d88);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      font-size: 24px;
+      animation: floatUp 6s linear forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 920px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 16px;
+    }
+
+    .envelope {
+      width: 220px;
+      height: 145px;
+      background: #fff;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: 0.4s;
+      margin-bottom: 35px;
+    }
+
+    .envelope:hover {
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #ff9abc, #ff4f8b);
+      clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 12px;
+    }
+
+    .envelope::after {
+      content: "❤️";
+      position: absolute;
+      font-size: 42px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -42%);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+    }
+
+    .letter-peek {
+      position: absolute;
+      width: 170px;
+      height: 95px;
+      background: #fff7fb;
+      left: 25px;
+      top: -25px;
+      border-radius: 10px;
+      color: #d6336c;
+      padding-top: 18px;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+      z-index: 2;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(36px, 8vw, 72px);
+      margin: 10px 0;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.35);
+    }
+
+    .subtitle {
+      font-size: clamp(18px, 4vw, 26px);
+      max-width: 760px;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    .btn {
+      border: none;
+      margin-top: 24px;
+      padding: 15px 26px;
+      border-radius: 999px;
+      background: white;
+      color: #d6336c;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.28);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #ffe8f1;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+      padding: 30px 0 80px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(14px);
+      border-radius: 26px;
+      padding: 28px;
+      margin: 24px 0;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 32px;
+    }
+
+    .typewriter {
+      font-size: 20px;
+      line-height: 1.8;
+      white-space: pre-line;
+      min-height: 280px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .mini-card {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 150px;
+      transition: 0.3s;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .mini-card span {
+      font-size: 34px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .timeline {
+      border-left: 3px solid rgba(255,255,255,0.55);
+      padding-left: 22px;
+    }
+
+    .moment {
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .moment::before {
+      content: "❤️";
+      position: absolute;
+      left: -39px;
+      top: 0;
+      background: #ff4f8b;
+      border-radius: 50%;
+      padding: 5px;
+    }
+
+    .coupon {
+      background: white;
+      color: #9b003f;
+      border-radius: 20px;
+      padding: 22px;
+      border: 3px dashed #ff7aa8;
+      font-weight: bold;
+      min-height: 130px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .coupon small {
+      display: block;
+      margin-top: 12px;
+      color: #c44575;
+      font-weight: normal;
+    }
+
+    .final {
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.8;
+    }
+
+    .big-heart {
+      font-size: 90px;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .hidden-message {
+      display: none;
+      margin-top: 25px;
+      background: rgba(255,255,255,0.22);
+      padding: 24px;
+      border-radius: 22px;
+      font-size: 20px;
+    }
+
+    footer {
+      text-align: center;
+      opacity: 0.8;
+      padding: 30px;
+      font-size: 14px;
+    }
+
+    .music-note {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 4;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="music-note">Hecho con amor para Amor Eli 🎵</div>
+
+  <main class="container">
+    <section class="hero" id="hero">
+      <div class="envelope" onclick="abrirSorpresa()">
+        <div class="letter-peek">Para Amor Eli</div>
+      </div>
+
+      <h1>Amor Eli ❤️</h1>
+
+      <p class="subtitle">
+        Tengo algo para ti.  
+        No es comprado, no es perfecto, pero lo hice pensando en ti.
+        Toca el sobre para abrirlo.
+      </p>
+
+      <button class="btn" onclick="abrirSorpresa()">Abrir mi sorpresa</button>
+    </section>
+
+    <section class="section" id="sorpresa">
+      <div class="card">
+        <h2>Mi carta para ti 💌</h2>
+        <div class="typewriter" id="carta"></div>
+      </div>
+
+      <div class="card">
+        <h2>Pequeñas razones por las que eres especial ✨</h2>
+
+        <div class="grid">
+          <div class="mini-card">
+            <span>🌙</span>
+            Porque tienes una forma bonita de quedarte en mi mente incluso cuando no estás.
+          </div>
+
+          <div class="mini-card">
+            <span>😊</span>
+            Porque tu sonrisa puede cambiarme el día sin que tú te des cuenta.
+          </div>
+
+          <div class="mini-card">
+            <span>💬</span>
+            Porque hablar contigo se siente fácil, bonito y diferente.
+          </div>
+
+          <div class="mini-card">
+            <span>🌹</span>
+            Porque no eres cualquier persona para mí. Eres mi Amor Eli, y eso ya lo hace especial.
+          </div>
+
+          <div class="mini-card">
+            <span>🤍</span>
+            Porque contigo no quiero aparentar nada. Solo quiero ser real.
+          </div>
+
+          <div class="mini-card">
+            <span>🔥</span>
+            Porque tienes algo que no se explica, pero se siente.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nuestra mini historia 📖</h2>
+
+        <div class="timeline">
+          <div class="moment">
+            <h3>Capítulo 1: Cuando apareciste</h3>
+            <p>
+              A veces una persona llega sin hacer ruido, pero poco a poco empieza a ocupar un lugar especial.
+              Así llegaste tú.
+            </p>
+          </div>
+
+          <div class="moment">
+            <h3>Capítulo 2: Cuando empecé a pensarte</h3>
+            <p>
+              No sé exactamente en qué momento pasó, pero un día me di cuenta de que tu nombre me sacaba una sonrisa.
+            </p>
+          </div>
+
+          <div class="moment">
+            <h3>Capítulo 3: Lo que siento ahora</h3>
+            <p>
+              Hoy solo quería recordarte que me importas, que me gusta tenerte en mi vida
+              y que quería hacer algo diferente para ti.
+            </p>
+          </div>
+
+          <div class="moment">
+            <h3>Capítulo 4: Lo que quiero cuidar</h3>
+            <p>
+              Quiero cuidar los detalles, los momentos, las risas, las conversaciones,
+              y todo eso bonito que se va construyendo poquito a poquito.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Promesas pequeñas, pero sinceras 🤞</h2>
+
+        <div class="grid">
+          <div class="mini-card">
+            <span>☀️</span>
+            Prometo intentar hacerte sonreír incluso en días pesados.
+          </div>
+
+          <div class="mini-card">
+            <span>🫶</span>
+            Prometo escucharte, no solo oírte.
+          </div>
+
+          <div class="mini-card">
+            <span>🌧️</span>
+            Prometo estar en los días bonitos y también en los días difíciles.
+          </div>
+
+          <div class="mini-card">
+            <span>💘</span>
+            Prometo no dejar de tener detalles contigo.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cupones para Amor Eli 🎟️</h2>
+
+        <div class="grid">
+          <div class="coupon">
+            Cupón válido por una cita bonita.
+            <small>Incluye risas, comida rica y mi atención completa.</small>
+          </div>
+
+          <div class="coupon">
+            Cupón válido por un abrazo largo.
+            <small>De esos que arreglan un poquito el corazón.</small>
+          </div>
+
+          <div class="coupon">
+            Cupón válido por una noche de película.
+            <small>Tú escoges la película. Yo pongo las ganas de verte feliz.</small>
+          </div>
+
+          <div class="coupon">
+            Cupón válido por un “te extraño”.
+            <small>Disponible incluso cuando me haga el fuerte.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="card final">
+        <div class="big-heart">❤️</div>
+
+        <h2>Amor Eli</h2>
+
+        <p>
+          Tal vez esto sea solo una página,  
+          pero detrás de cada palabra hay una intención:
+          hacerte sentir especial, aunque sea por un ratito.
+        </p>
+
+        <p>
+          Gracias por existir de esa forma tan tuya.  
+          Gracias por ser tú.
+        </p>
+
+        <button class="btn" onclick="mostrarMensajeFinal()">Toca aquí al final</button>
+
+        <div class="hidden-message" id="mensajeFinal">
+          Amor Eli, esto lo hice solo para ti.  
+          Porque quería darte un detalle diferente, algo que no se compra,
+          algo que llevara tiempo, intención y corazón.  
+          <br><br>
+          Y aunque no soy perfecto para decir todo lo que siento,
+          quiero que sepas algo simple:
+          <br><br>
+          <strong>me importas mucho. ❤️</strong>
+        </div>
+      </div>
+
+      <footer>
+        Con cariño, de Arturo para Amor Eli ❤️
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    const textoCarta = `
+Amor Eli:
+
+Hoy quise hacer algo diferente para ti.
+
+No quería mandarte solo un mensaje normal,
+ni decirte algo rápido como si fueras cualquier persona,
+porque tú no eres cualquier persona para mí.
+
+Quería darte un detalle hecho con tiempo,
+con intención,
+con paciencia
+y con mucho cariño.
+
+A veces las palabras se quedan cortas cuando alguien empieza a significar algo bonito.
+Y tal vez yo no siempre sepa decirlo perfecto,
+pero sí sé sentirlo de verdad.
+
+Me gusta la forma en que tu nombre se ve aquí.
+Me gusta pensar que, cuando leas esto,
+aunque sea un poquito, vas a sonreír.
+
+Amor Eli, hay personas que llegan y se van,
+personas que pasan sin dejar mucho,
+y luego están esas personas que llegan distinto.
+
+Tú llegaste distinto.
+
+No sé si te lo digo suficiente,
+pero me gusta tenerte en mi vida.
+Me gusta pensar en ti.
+Me gusta imaginar momentos contigo.
+Me gusta que seas tú.
+
+Y por eso hice esto:
+para que tengas algo que puedas abrir
+y recordar que alguien pensó en ti de una manera bonita.
+
+No es una página perfecta.
+No es una carta perfecta.
+Pero sí es sincera.
+
+Y a veces lo sincero vale más que lo perfecto.
+
+Gracias por ser mi Amor Eli.
+Gracias por existir.
+Gracias por hacer que un simple detalle se sienta importante.
+
+Con cariño,
+Arturo. ❤️
+`;
+
+    let i = 0;
+    let escribiendo = false;
+
+    function abrirSorpresa() {
+      document.getElementById("hero").style.display = "none";
+      document.getElementById("sorpresa").classList.add("active");
+
+      if (!escribiendo) {
+        escribiendo = true;
+        escribirCarta();
+      }
+
+      for (let j = 0; j < 20; j++) {
+        setTimeout(crearCorazon, j * 120);
+      }
+    }
+
+    function escribirCarta() {
+      const carta = document.getElementById("carta");
+
+      if (i < textoCarta.length) {
+        carta.innerHTML += textoCarta.charAt(i);
+        i++;
+        setTimeout(escribirCarta, 28);
+      }
+    }
+
+    function mostrarMensajeFinal() {
+      document.getElementById("mensajeFinal").style.display = "block";
+
+      for (let j = 0; j < 35; j++) {
+        setTimeout(crearCorazon, j * 90);
+      }
+    }
+
+    function crearCorazon() {
+      const corazones = ["❤️", "💖", "💕", "💘", "💗"];
+      const heart = document.createElement("div");
+
+      heart.className = "heart";
+      heart.innerHTML = corazones[Math.floor(Math.random() * corazones.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 18 + 18 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    function crearEstrellas() {
+      const contenedor = document.getElementById("stars");
+
+      for (let s = 0; s < 90; s++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 4 + "s";
+        contenedor.appendChild(star);
+      }
+    }
+
+    crearEstrellas();
+    setInterval(crearCorazon, 900);
+  </script>
+</body>
+</html>
